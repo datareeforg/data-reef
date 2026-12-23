@@ -1,0 +1,8 @@
+Content-Security-Policy:
+  default-src 'self';
+  script-src 'self' https://esm.sh https://cdn.tailwindcss.com 'unsafe-inline';
+  style-src 'self' https://fonts.googleapis.com 'unsafe-inline';
+  font-src 'self' https://fonts.gstatic.com;
+  img-src 'self' https://images.websim.com https://api.websim.com data:;
+  connect-src 'self' https://api.websim.com;
+  frame-ancestors 'none';

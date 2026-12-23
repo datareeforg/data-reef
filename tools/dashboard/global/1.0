@@ -1,0 +1,14 @@
+<!-- Import Map for dependencies -->
+<script type="importmap">
+{
+    "imports": {
+        "preact": "https://esm.sh/preact@10.19.6",
+        "preact/hooks": "https://esm.sh/preact@10.19.6/hooks",
+        "htm/preact": "https://esm.sh/htm@3.1.1/preact?external=preact",
+        "lucide-preact": "https://esm.sh/lucide-preact@0.359.0?deps=preact@10.19.6",
+        "chart.js/auto": "https://esm.sh/chart.js@4.4.2/auto",
+        "jspdf": "https://esm.sh/jspdf@2.5.1?pin=v85",
+        "html2canvas": "https://esm.sh/html2canvas@1.4.1"
+    }
+}
+</script>

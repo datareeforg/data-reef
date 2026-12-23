@@ -1,0 +1,20 @@
+{
+    "generatedAt": "2026-04-19T19:50:00.000Z",
+    "version": "1.0.0",
+    "assets": [
+        {
+            "localPath": "3DBMCORALW (2).png",
+            "originalName": "3DBMCORALW (2).png",
+            "hash": "8f3e5b2d9a...",
+            "cdnUrl": "https://cdn.datareef.org/assets/coral-logo.png",
+            "integrity": "sha256-..."
+        },
+        {
+            "localPath": "3Dlogo2 (3).png",
+            "originalName": "3Dlogo2 (3).png",
+            "hash": "c7a2e1b4f...",
+            "cdnUrl": "https://cdn.datareef.org/assets/datareef-3d-logo.png",
+            "integrity": "sha256-..."
+        }
+    ]
+}

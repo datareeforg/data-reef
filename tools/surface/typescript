@@ -1,0 +1,49 @@
+interface Interpretation {
+  intent: string;
+  location: string;
+  analysis_type: string;
+  spatial_relationship: string;
+  filters: {
+    distance: number | null;
+    properties: object;
+  };
+  required_datasets: string[];
+  geometry_type: 'point' | 'line' | 'polygon' | 'raster';
+}
+
+interface Dataset {
+  id: string;
+  name: string;
+  type: string;
+  coverage: string;
+  tags: string[];
+  description: string;
+  relevance_score: number;
+  reasoning: string;
+}
+
+interface Insights {
+  summary: string;
+  key_points: string[];
+  data_highlights: {
+    feature_count: number;
+    coverage_area: string;
+    notable_patterns: string;
+  };
+}
+
+interface ChartData {
+  chartType: string;
+  labels: string[];
+  datasets: Dataset[];
+  analysis: string;
+  metric_tracking_description: string;
+  improvement_strategies: string[];
+  suggested_alternatives: Alternative[];
+  subject_matter_experts: Expert[];
+  related_sdgs: SDG[];
+  data_source_name: string;
+  data_source_url: string;
+  config: ChartConfig;
+  rawData: object;
+}

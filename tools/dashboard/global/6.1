@@ -1,0 +1,11 @@
+Integrate blockchain for immutable audit logs:
+
+1. Use Ethereum or Polygon for cost efficiency
+2. Hash each metric update and store on-chain
+3. Include timestamp, user, previous hash (Merkle tree)
+4. Provide verification endpoint to check integrity
+5. Display blockchain verification badge on metrics
+
+Example:
+const hash = sha256(safeStringify(metric));
+const tx = await contract.methods.recordUpdate(hash, metric.id, userId).send();

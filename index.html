@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Reef</title>
+    <meta name="description" content="Explore environmental indicators, trace their sources, and identify where evidence is missing in Data Reef Monitorium." />
+    <meta property="og:title" content="Data Reef Monitorium" />
+    <meta property="og:description" content="Explore environmental indicators, trace their sources, and identify where evidence is missing." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/logos/3Dlogo2.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Data Reef Monitorium" />
+    <link rel="icon" type="image/png" href="images/logos/3dbm2.png" />
+    <link rel="apple-touch-icon" href="images/logos/3dbm2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="https://unpkg.com/mapbox-gl@3.21.0/dist/mapbox-gl.css" />
+    <link rel="stylesheet" href="loader/reefLoader.css" />
+    <link rel="stylesheet" href="src/admin/admin.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.14"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.2.0",
+          "react/jsx-runtime": "https://esm.sh/react@19.2.0/jsx-runtime",
+          "react/jsx-dev-runtime": "https://esm.sh/react@19.2.0/jsx-dev-runtime",
+          "react-dom": "https://esm.sh/react-dom@19.2.0?external=react",
+          "react-dom/client": "https://esm.sh/react-dom@19.2.0/client?external=react",
+          "react-router-dom": "https://esm.sh/react-router-dom@7.13.1?external=react,react-dom",
+          "framer-motion": "https://esm.sh/framer-motion@12.38.0?external=react,react-dom",
+          "lucide-react": "https://esm.sh/lucide-react@0.546.0?external=react",
+          "recharts": "https://esm.sh/recharts@3.8.0?external=react,react-dom",
+          "chart.js": "https://esm.sh/chart.js@4.5.1",
+          "chart.js/": "https://esm.sh/chart.js@4.5.1/",
+          "react-chartjs-2": "https://esm.sh/react-chartjs-2@5.3.1?external=react,chart.js",
+          "chartjs-plugin-annotation": "https://esm.sh/chartjs-plugin-annotation@3.1.0?external=chart.js",
+          "react-konva": "https://esm.sh/react-konva@19.2.3?external=react,react-dom,konva",
+          "konva": "https://esm.sh/konva@10.2.3",
+          "konva/": "https://esm.sh/konva@10.2.3/",
+          "use-image": "https://esm.sh/use-image@1.1.4?external=react",
+          "firebase/app": "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js",
+          "firebase/auth": "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js",
+          "firebase/firestore": "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js",
+          "firebase/storage": "https://www.gstatic.com/firebasejs/11.1.0/firebase-storage.js",
+          "idb": "https://esm.sh/idb@8.0.3",
+          "three": "https://esm.sh/three@0.146.0",
+          "mapbox-gl": "https://esm.sh/mapbox-gl@3.21.0",
+          "jspdf": "https://esm.sh/jspdf@4.2.1",
+          "html2canvas": "https://esm.sh/html2canvas@1.4.1",
+          "hls.js": "https://esm.sh/hls.js@1.6.16",
+          "dompurify": "https://esm.sh/dompurify@3.4.0",
+          "tailwind-merge": "https://esm.sh/tailwind-merge@3.5.0",
+          "clsx": "https://esm.sh/clsx@2.1.1"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="reef-loader">
+      <div id="app">
+        <div id="loader-hero">
+          <div id="loader-marks" class="loader-marks" role="img" aria-label="Data Reef Monitorium"></div>
+          <h1 class="loader-title">DATA REEF MONITORIUM</h1>
+          <span class="loader-tagline">Environmental Evidence &amp; Reef Health</span>
+        </div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="src/main.tsx"></script>
+  </body>
+</html>

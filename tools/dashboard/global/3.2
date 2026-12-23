@@ -1,0 +1,13 @@
+Build review workflow:
+
+1. Users can submit metric updates
+2. Experts review and approve/reject
+3. Requires 2+ expert approvals for "Verified" status
+4. Rejected submissions get feedback
+5. Approved changes published with attribution
+
+Create review.js with:
+- submitForReview(metric, changes)
+- assignReviewers(submission, expertIds)
+- approveReview(submissionId, reviewerId)
+- publishApproved(submissionId)

@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --glass-bg: rgba(20, 30, 48, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #021124 0%, #0a2e5c 50%, #004d40 100%);
+    background-attachment: fixed;
+}
+
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px -1px rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+.glass-button {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
+}
+
+.glass-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.glass-button.active {
+    background: rgba(45, 212, 191, 0.2); /* Teal 400 */
+    border-color: rgba(45, 212, 191, 0.5);
+    color: #2dd4bf;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Print Styles - Simulates PDF Export */
+@media print {
+    @page {
+        size: letter;
+        margin: 0.5in;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Hide UI controls during print */
+    .no-print {
+        display: none !important;
+    }
+
+    /* Convert glass to solid for crisp printing */
+    .glass-panel, .glass-card {
+        background: white !important;
+        backdrop-filter: none !important;
+        border: 1px solid #e5e7eb !important;
+        box-shadow: none !important;
+        color: black !important;
+        break-inside: avoid;
+    }
+
+    .text-white { color: black !important; }
+    .text-gray-300, .text-gray-400 { color: #4b5563 !important; }
+    
+    .bg-ocean { background: white !important; }
+    
+    /* Ensure charts print clearly */
+    canvas {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Page breaks for structure */
+    .print-page-break {
+        page-break-before: always;
+    }
+}

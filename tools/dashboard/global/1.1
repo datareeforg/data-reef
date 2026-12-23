@@ -1,0 +1,9 @@
+Create worldbank-api.js module that fetches development indicators by country code. Implement:
+- Country code lookup (e.g., "GU" for Guam)
+- Indicator mapping (EN.ATM.CO2E.PC → emissions)
+- Multi-year data fetching (2000-2024)
+- Rate limiting (120 req/min)
+- Fallback to AI if indicator unavailable
+
+Example:
+const data = await fetchWorldBankIndicator("GU", "EN.ATM.CO2E.PC", 2020, 2024);

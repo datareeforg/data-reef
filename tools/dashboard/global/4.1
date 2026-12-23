@@ -1,0 +1,14 @@
+Build time-series forecasting:
+
+1. Fetch historical data (10+ years)
+2. Train ARIMA or Prophet model
+3. Generate 5-year forecast with confidence bands
+4. Validate against holdout data
+5. Display as trend line with shaded uncertainty
+
+Use Prophet library:
+```javascript
+import { Prophet } from 'prophet';
+const model = new Prophet();
+model.fit(historicalData);
+const forecast = model.predict(futureYears);

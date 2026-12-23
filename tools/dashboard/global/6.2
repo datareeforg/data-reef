@@ -1,0 +1,10 @@
+Add privacy-preserving analytics:
+
+1. When aggregating across countries, add noise to individual values
+2. Ensure no individual country can be reverse-engineered
+3. Use differential privacy library (Google's DP or OpenDP)
+4. Display privacy budget and guarantees
+
+Example:
+import { laplace } from 'differential-privacy';
+const noisyAverage = average + laplace(sensitivity / epsilon);

@@ -1,0 +1,3 @@
+# Check for known vulnerabilities
+npm audit
+# Or use online tools: Snyk, OWASP Dependency-Check

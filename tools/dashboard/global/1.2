@@ -1,0 +1,11 @@
+Build verification.js that requires 3+ sources to mark data "High Confidence". Implement:
+- Fetch same metric from World Bank, UN, and government source
+- Compare values (flag if >10% deviation)
+- Calculate confidence score based on agreement
+- Blockchain hash for audit trail
+
+const verified = await verifyMetric({
+  country: "Fiji",
+  metric: "renewable-energy-capacity",
+  year: 2023
+});

@@ -1,0 +1,76 @@
+{
+  "name": "Data Reef Monitorium",
+  "description": "Environmental evidence, coastal connections, and reef health monitoring platform.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "tools": [
+    {
+      "id": "surface",
+      "title": "The Surface",
+      "description": "Specialized spatial analysis of surface-level metabolic indicators and atmospheric interactions.",
+      "category": "Spatial Intelligence",
+      "path": "/surface-tool",
+      "keywords": [
+        "surface",
+        "ocean temperature",
+        "sea surface",
+        "atmosphere",
+        "carbon",
+        "spatial"
+      ]
+    },
+    {
+      "id": "dashboard",
+      "title": "Monitorium Hub",
+      "description": "Comprehensive system-wide visualization and real-time monitoring of global sustainability metrics.",
+      "category": "Monitoring",
+      "path": "/tools/monitorium",
+      "keywords": [
+        "monitoring",
+        "monitorium",
+        "dashboard",
+        "un indicators",
+        "world bank",
+        "metrics"
+      ]
+    },
+    {
+      "id": "annotation",
+      "title": "Annotation Lab",
+      "description": "Scholarly collaboration layer for marking up and documenting specific environmental anomalies.",
+      "category": "Research",
+      "path": "/tools/monitorium/reef",
+      "keywords": [
+        "annotation",
+        "science",
+        "lab",
+        "collaboration",
+        "anomalies",
+        "microscope",
+        "research"
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Cognitive Search",
+      "description": "NL-powered research agent for extracting multi-dimensional proof from global datasets.",
+      "category": "AI Engine",
+      "path": "/tools/monitorium/sdg",
+      "keywords": [
+        "search",
+        "agent",
+        "cognitive",
+        "ai",
+        "llm",
+        "find",
+        "datasets",
+        "nlp"
+      ]
+    }
+  ]
+}

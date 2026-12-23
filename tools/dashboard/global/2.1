@@ -1,0 +1,11 @@
+Build NLQueryEngine that converts questions to data queries:
+
+Input: "Which Pacific islands have the highest renewable energy adoption?"
+Output: 
+- Filter countries: Pacific SIDS
+- Sort by: renewable energy percentage
+- Display: Top 5 with charts
+
+Use AI to parse intent, map to available metrics, generate visualizations:
+
+const results = await nlQuery("Show me poverty rates in Caribbean declining over time");

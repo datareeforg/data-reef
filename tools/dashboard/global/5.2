@@ -1,0 +1,23 @@
+Add geographic data export:
+
+1. Convert metrics to GeoJSON format
+2. Include country boundaries (from Natural Earth)
+3. Support choropleth maps (color by metric value)
+4. Export shapefiles for ArcGIS
+5. Provide WMS/WFS endpoints for real-time access
+
+Example GeoJSON:
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Polygon", "coordinates": [...] },
+      "properties": {
+        "country": "Fiji",
+        "renewable_energy": 45.2,
+        "year": 2023
+      }
+    }
+  ]
+}

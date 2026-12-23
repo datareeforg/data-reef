@@ -1,0 +1,14 @@
+Integrate Websim records for multi-user editing:
+
+1. Create 'edit_session' records when user opens metric
+2. Broadcast changes via room.collection('metric_edit').subscribe()
+3. Show presence indicators (who's viewing/editing)
+4. Implement operational transformation for conflict resolution
+5. Save changes as versioned snapshots
+
+Example:
+const session = await room.collection('edit_session').create({
+  metric_id: metric.id,
+  user_id: currentUser.id,
+  started_at: Date.now()
+});

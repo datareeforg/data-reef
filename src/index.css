@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* dark: utilities follow the app's theme toggle, not the OS setting */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Semantic colours — the only palette the app uses. Values live in
+     :root / [data-theme='dark'] below; every pair passes WCAG AA. */
+  --color-surface: var(--ds-surface);
+  --color-raised: var(--ds-raised);
+  --color-line: var(--ds-line);
+  --color-fg: var(--ds-fg);
+  --color-muted: var(--ds-muted);
+  --color-accent: var(--ds-accent);
+  --color-on-accent: var(--ds-surface);
+  --color-link: var(--ds-link);
+  --color-data: var(--ds-data);
+  --color-positive: var(--ds-positive);
+  --color-warning: var(--ds-warning);
+  --color-negative: var(--ds-negative);
+
+  /* Legacy names, kept as aliases so nothing unmigrated breaks */
+  --color-paper: var(--ds-surface);
+  --color-ink: var(--ds-fg);
+  --color-accent-secondary: var(--ds-data);
+  --color-heading: var(--ds-fg);
+  --color-body: var(--ds-fg);
+  --color-label: var(--ds-muted);
+
+  /* SDG Colors */
+  --color-sdg-6: #26BDE2;
+  --color-sdg-13: #3F7E44;
+  --color-sdg-14: #0A97D9;
+  --color-sdg-15: #56C02B;
+
+  /* Six-step type scale: 12 / 14 / 16 / 20 / 28 / 40, fluid to 56 for page titles.
+     Tailwind's in-between sizes are folded onto the nearest step. */
+  --text-xs: 0.75rem;   --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;  --text-sm--line-height: 1.5;
+  --text-base: 1rem;    --text-base--line-height: 1.6;
+  --text-lg: 1rem;      --text-lg--line-height: 1.6;
+  --text-xl: 1.25rem;   --text-xl--line-height: 1.4;
+  --text-2xl: 1.75rem;  --text-2xl--line-height: 1.2;
+  --text-3xl: 1.75rem;  --text-3xl--line-height: 1.2;
+  --text-4xl: 2.5rem;   --text-4xl--line-height: 1.1;
+  --text-5xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem); --text-5xl--line-height: 1.05;
+  --text-6xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem); --text-6xl--line-height: 1.05;
+  --text-7xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem); --text-7xl--line-height: 1.05;
+  --text-8xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem); --text-8xl--line-height: 1.05;
+  --text-9xl: clamp(2.5rem, 2rem + 2.5vw, 3.5rem); --text-9xl--line-height: 1.05;
+}
+
+@layer base {
+  :root {
+    --ds-surface: #F5F2ED;
+    --ds-raised: #FBF9F5;
+    --ds-line: #DDD6CA;
+    --ds-fg: #1F1D1A;
+    --ds-muted: #5C5850;
+    --ds-accent: #C2410C;
+    --ds-link: #9A3412;
+    --ds-data: #0F766E;
+    --ds-positive: #166534;
+    --ds-warning: #92400E;
+    --ds-negative: #B91C1C;
+    --ds-grid: rgba(31, 29, 26, 0.08);
+
+    /* Centralized Z-Index Architecture */
+    --z-base: 0;
+    --z-content: 10;
+    --z-sticky: 150;
+    --z-dropdown: 200;
+    --z-drawer: 400;
+    --z-tooltip: 600;
+    --z-modal: 700;
+    --z-toast: 1000;
+    --z-overlay: 9999;
+  }
+
+  [data-theme='dark'] {
+    --ds-surface: #0A192F;
+    --ds-raised: #11243F;
+    --ds-line: #23395A;
+    --ds-fg: #E6EDF5;
+    --ds-muted: #9FB2C8;
+    --ds-accent: #FF7F50;
+    --ds-link: #FFA07A;
+    --ds-data: #5EEAD4;
+    --ds-positive: #4ADE80;
+    --ds-warning: #FBBF24;
+    --ds-negative: #F87171;
+    --ds-grid: rgba(230, 237, 245, 0.08);
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  body {
+    @apply bg-surface text-fg font-sans selection:bg-accent/20 transition-colors duration-500;
+    /* The app's one grain texture */
+    background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  }
+
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  /* Inline links in running text; nav and button links style themselves */
+  p a, li a, .prose a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  /* Cormorant for page and section titles only, upright by default */
+  h1, h2 {
+    @apply font-serif;
+    font-style: normal;
+  }
+  h3, h4 {
+    @apply font-sans;
+    font-style: normal;
+  }
+
+  /* Hero taglines and pull quotes are the only italic serif */
+  blockquote, .tagline {
+    @apply font-serif italic;
+  }
+
+  /* JetBrains Mono is for numbers: fixed-width digits so values don't jitter */
+  .font-mono, .tabular-nums, code, kbd, samp {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  /* The one uppercase label: a small eyebrow above a section title */
+  .eyebrow {
+    @apply text-xs font-medium uppercase text-muted;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Floating controls share one bottom edge: above the mobile nav on phones */
+:root {
+  --dock-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  :root { --dock-bottom: 2rem; }
+}
+.dock-bottom { bottom: var(--dock-bottom); }
+.dock-bottom-2 { bottom: calc(var(--dock-bottom) + 3.5rem); }
+
+/* Z-Index Utility Classes */
+.z-base { z-index: var(--z-base); }
+.z-content { z-index: var(--z-content); }
+.z-sticky { z-index: var(--z-sticky); }
+.z-dropdown { z-index: var(--z-dropdown); }
+.z-drawer { z-index: var(--z-drawer); }
+.z-tooltip { z-index: var(--z-tooltip); }
+.z-modal-layer { z-index: var(--z-modal); }
+.z-toast { z-index: var(--z-toast); }
+.z-overlay { z-index: var(--z-overlay); }
+
+.bioluminescent-glow {
+  color: var(--color-accent);
+}
+
+.scholarly-border {
+  border: 1px solid var(--color-line);
+}
+
+.ink-line {
+  stroke: var(--color-ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 10px;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.6;
+    transform: scale(0) translate(-50%, -50%);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3) translate(-50%, -50%);
+  }
+}
+
+.animate-ripple {
+  animation: ripple 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Legibility System Utilities */
+.hero-overlay-dark {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  backdrop-filter: blur(4px);
+}
+
+.hero-overlay-light {
+  background: linear-gradient(
+    to bottom,
+    rgba(245, 242, 237, 0.8) 0%,
+    rgba(245, 242, 237, 0.4) 50%,
+    rgba(245, 242, 237, 0.9) 100%
+  );
+  backdrop-filter: blur(4px);
+}
+
+.text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.text-shadow-md {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Magnifiable sections: text panels keep the normal cursor */
+.cursor-zoom-in .glass-card {
+  background: color-mix(in srgb, var(--color-raised) 85%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--color-line);
+}
+
+/* Google Translate Suppression */
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+html, body, #root {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100% !important;
+  position: relative !important;
+}
+
+body {
+  top: 0px !important;
+}
+
+/* Splash loader styles live in loader/reefLoader.css */
+
+.goog-logo-link {
+  display: none !important;
+}
+
+.goog-te-gadget {
+  color: transparent !important;
+}
+
+.goog-te-gadget .goog-te-combo {
+  color: #000 !important;
+}
+
+#goog-gt-tt {
+  display: none !important;
+}
+
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+/* Keep page content clear of the fixed mobile nav */
+@media (max-width: 767px) {
+  main { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
